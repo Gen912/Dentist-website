@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-input,
+        .form-radio,
+        .form-checkbox,
+        .form-message {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .form-radio input,
+        .form-checkbox input {
+            margin-top: 0;
+        }
+
+        .form-checkbox label {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .form-submit input {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-submit input:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<form action="submit_form.php" method="post">
+    <div class="form-container">
+
+        <div class="form-input">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-input">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-radio">
+            <label for="existing-patient">Existing patient:</label>
+            <div class="radio-options">
+                <input type="radio" id="patient-yes" name="existing-patient" value="yes">
+                <label for="patient-yes">Yes</label>
+
+                <input type="radio" id="patient-no" name="existing-patient" value="no">
+                <label for="patient-no">No</label>
+            </div>
+        </div>
+
+        <div class="form-radio">
+            <label for="emergency">Is this matter an emergency?</label>
+            <div class="radio-options">
+                <input type="radio" id="emergency-yes" name="emergency" value="yes">
+                <label for="emergency-yes">Yes</label>
+
+                <input type="radio" id="emergency-no" name="emergency" value="no">
+                <label for="emergency-no">No</label>
+            </div>
+        </div>
+
+        <div class="form-radio">
+            <label for="best-time">Best time for appointment:</label>
+            <div class="radio-options">
+                <input type="radio" id="morning" name="best-time" value="morning" required>
+                <label for="morning">Morning</label>
+
+                <input type="radio" id="afternoon" name="best-time" value="afternoon" required>
+                <label for="afternoon">Afternoon</label>
+            </div>
+        </div>
+
+        <div class="form-checkbox">
+            <label for="preferred-day">Preferred day(s) of week:</label>
+            <div class="checkbox-options">
+                <input type="checkbox" id="monday" name="preferred-days[]" value="monday">
+                <label for="monday">Monday</label>
+
+                <input type="checkbox" id="tuesday" name="preferred-days[]" value="tuesday">
+                <label for="tuesday">Tuesday</label>
+
+                <input type="checkbox" id="wednesday" name="preferred-days[]" value="wednesday">
+                <label for="wednesday">Wednesday</label>
+
+                <input type="checkbox" id="thursday" name="preferred-days[]" value="thursday">
+                <label for="thursday">Thursday</label>
+
+                <input type="checkbox" id="friday" name="preferred-days[]" value="friday">
+                <label for="friday">Friday</label>
+
+                <input type="checkbox" id="saturday" name="preferred-days[]" value="saturday">
+                <label for="saturday">Saturday</label>
+            </div>
+        </div>
+
+        <div class="form-message">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+
+        <div class="form-submit">
+            <input type="submit" value="Submit">
+        </div>
+    </div>
+</form>
+
+</body>
+</html>
